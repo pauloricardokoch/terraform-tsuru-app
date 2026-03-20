@@ -14,7 +14,7 @@ output "app_description" {
 
 output "app_environment_variables" {
   description = "Application environment variables (non-sensitive)"
-  value       = tsuru_app_env.app_env.environment_variables
+  value       = one(tsuru_app_env.app_env[*].environment_variables)
 }
 
 output "app_processes" {

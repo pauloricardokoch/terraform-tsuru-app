@@ -53,6 +53,8 @@ resource "tsuru_app_deploy" "app_deploy" {
 }
 
 resource "tsuru_app_env" "app_env" {
+  count = (length(var.environment_variables) > 0 || length(var.private_environment_variables) > 0) ? 1 : 0
+
   app                           = tsuru_app.app.name
   environment_variables         = var.environment_variables
   private_environment_variables = var.private_environment_variables
